@@ -1,0 +1,260 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if profile %}{{ profile.full_name }}{% else %}Portfolio{% endif %}</title>
+
+  <!-- Font (rasmga yaqin ko‘rinish) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <div class="brand">
+        <div class="brand__mark"></div>
+      </div>
+
+      <nav class="nav__links">
+        <a href="#services" class="nav__link is-active">Services</a>
+        <a href="#works" class="nav__link">Works</a>
+        <a href="#blog" class="nav__link">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__left">
+        <h1 class="hero__name">
+          {% if profile %}{{ profile.full_name|default:"Your Name" }}{% else %}Your Name{% endif %}
+        </h1>
+
+        <div class="hero__social">
+          {% if profile %}
+            {% for s in profile.social_links.all %}
+              <a class="icon-btn" href="{{ s.url }}" target="_blank" rel="noreferrer">{{ s.name|slice:":2" }}</a>
+            {% empty %}
+              <span class="muted">Social yo‘q</span>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="hero__mid">
+        {% if profile and profile.hero_image %}
+          <img class="hero__img" src="{{ profile.hero_image.url }}" alt="Hero">
+        {% else %}
+          <img class="hero__img" src="{% static 'img/hero.jpg' %}" alt="Hero">
+        {% endif %}
+      </div>
+
+      <div class="hero__right">
+        <p class="eyebrow">— introduction</p>
+        <h2 class="hero__title">
+          {% if profile %}{{ profile.role|default:"Product Designer and Developer" }}{% else %}Product Designer and Developer{% endif %}
+        </h2>
+
+        <p class="hero__bio">
+          {% if profile %}{{ profile.bio|default:"Short bio..." }}{% else %}Short bio...{% endif %}
+        </p>
+
+        <a class="link-cta" href="#works">
+          My story <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <section class="strip">
+    <div class="container strip__grid">
+
+      <div class="card card--soft">
+        <p class="eyebrow">— contact</p>
+        <h3 class="card__title">Any Type Of Query & Discussion.</h3>
+        <p class="muted mt-12">
+          {% if profile %}{{ profile.email }}{% else %}email@example.com{% endif %}
+        </p>
+        <a class="link-cta mt-18" href="#contact">Let’s talk <span class="arrow">→</span></a>
+      </div>
+
+      <div class="quote">
+        <p class="quote__text">
+          You can’t use up creativity, the more you use, the more you have in your significant mind.
+        </p>
+
+        <div class="stats">
+          {% for st in stats %}
+            <div class="stat">
+              <div class="stat__value">{{ st.value }}</div>
+              <div class="stat__label">{{ st.label }}</div>
+            </div>
+          {% empty %}
+            <div class="stat">
+              <div class="stat__value">14</div>
+              <div class="stat__label">Years Experience</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">187</div>
+              <div class="stat__label">Satisfied Clients</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="service-cards">
+        {% for s in services %}
+          <article class="service-card {% if forloop.first %}service-card--active{% endif %}">
+            <div class="service-card__icon"></div>
+            <h4 class="service-card__title">{{ s.title }}</h4>
+            <p class="service-card__sub">{{ s.subtitle }}</p>
+            <p class="service-card__desc">{{ s.description }}</p>
+          </article>
+        {% empty %}
+          <article class="service-card service-card--active">
+            <div class="service-card__icon"></div>
+            <h4 class="service-card__title">Product Designer.</h4>
+            <p class="service-card__sub">124 Projects</p>
+          </article>
+          <article class="service-card">
+            <div class="service-card__icon"></div>
+            <h4 class="service-card__title">Branding Designer.</h4>
+            <p class="service-card__sub">37 Projects</p>
+          </article>
+          <article class="service-card">
+            <div class="service-card__icon"></div>
+            <h4 class="service-card__title">Full Stack Developer.</h4>
+            <p class="service-card__sub">62 Projects</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="logos">
+        <span>IBM</span><span>IBM Watson</span><span>The Economist</span><span>Longreads</span>
+        <span>BBC America</span><span>Medium</span><span>Public Media</span><span>tumblr.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">— portfolio</p>
+          <h2 class="h2">All Creative Works, Selected projects.</h2>
+        </div>
+        <a class="link-cta" href="#works">Explore more <span class="arrow">→</span></a>
+      </div>
+
+      <div class="works-grid">
+        {% for p in projects %}
+          <a class="work" href="{% if p.link %}{{ p.link }}{% else %}#{% endif %}" target="_blank" rel="noreferrer">
+            <div class="work__img">
+              <img src="{{ p.image.url }}" alt="{{ p.title }}">
+            </div>
+            <div class="work__meta">
+              <div class="work__title">{{ p.title }}</div>
+              <div class="work__tag">Branding, Product</div>
+            </div>
+          </a>
+        {% empty %}
+          <a class="work" href="#"><div class="work__img"><img src="{% static 'img/project-1.png' %}" alt=""></div><div class="work__meta"><div class="work__title">BeServer.</div><div class="work__tag">Branding, Product</div></div></a>
+          <a class="work" href="#"><div class="work__img"><img src="{% static 'img/project-2.png' %}" alt=""></div><div class="work__meta"><div class="work__title">Seone.</div><div class="work__tag">Product, Development</div></div></a>
+          <a class="work" href="#"><div class="work__img"><img src="{% static 'img/project-3.png' %}" alt=""></div><div class="work__meta"><div class="work__title">Energetic Tumblr.</div><div class="work__tag">Product, Development</div></div></a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG + TESTIMONIAL -->
+  <section id="blog" class="section">
+    <div class="container blog-grid">
+      <div class="blog-left">
+        <p class="eyebrow">— blog</p>
+        <h2 class="h2">What’s new?<br>My blog and news.</h2>
+      </div>
+
+      <div class="blog-right">
+        <a class="blog-item" href="#"><span class="blog-date">Feb 26 — Blog</span><span class="blog-title">Let this be a lesson to you</span><span class="arrow">→</span></a>
+        <a class="blog-item" href="#"><span class="blog-date">Feb 14 — Blog</span><span class="blog-title">How do you use time tracking for projects?</span><span class="arrow">→</span></a>
+        <a class="blog-item" href="#"><span class="blog-date">Feb 08 — Blog</span><span class="blog-title">Ego and empathy in design</span><span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="container testimonial">
+      <div class="testimonial__img">
+        <img src="{% static 'img/avatar.png' %}" alt="Avatar">
+      </div>
+      <div class="testimonial__text">
+        <p class="big-quote">“</p>
+        <p class="testimonial__p">
+          Amazing! At vero eos et accu samus et iusto odio dignissimosan ducimus qui blanditiis praesentium…
+        </p>
+        <div class="testimonial__by">Jared Warner</div>
+        <div class="muted small">CEO of BeServer</div>
+        <div class="dots"><span class="dot is-on"></span><span class="dot"></span><span class="dot"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section--tight">
+    <div class="container contact-grid">
+      <div class="contact-left">
+        <p class="eyebrow">— contact</p>
+        <h2 class="h2">Got a project?<br>Let’s talk.</h2>
+        <p class="muted mt-12">{% if profile %}{{ profile.email }}{% else %}email@example.com{% endif %}</p>
+      </div>
+
+      <div class="contact-right">
+        <p class="eyebrow">— estimate</p>
+        <h3 class="h3">Estimate your project?<br>Let me know here.</h3>
+
+        <!-- hozircha form frontend (keyin Django form qilamiz) -->
+        <form class="form" action="#" method="post">
+          <input class="input" type="text" placeholder="What’s your name?">
+          <input class="input" type="email" placeholder="Your fancy email">
+          <textarea class="textarea" rows="4" placeholder="Tell me about your project"></textarea>
+          <button class="btn" type="button">Send <span class="arrow">→</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand brand--small">
+        <div class="brand__mark"></div>
+      </div>
+
+      <div class="footer__text">Thanks for scrolling, that’s all folks.</div>
+
+      <div class="footer__social">
+        {% if profile %}
+          {% for s in profile.social_links.all %}
+            <a class="footer__link" href="{{ s.url }}" target="_blank" rel="noreferrer">{{ s.name }}</a>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
